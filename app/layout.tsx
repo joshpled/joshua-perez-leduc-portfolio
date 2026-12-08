@@ -3,8 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://allpurposeapps.com"),
-  title: "All-Purpose Apps | Custom Software for Businesses and Big Ideas",
-  description: "All-Purpose Apps builds websites, web apps, mobile apps, desktop apps, and original software products.",
+  title: "All-Purpose Apps | Digital Solutions for Hospitality",
+  description: "Founder-led digital studio for NYC hospitality: websites, digital menus, marketing and custom workflow automation.",
   manifest: "/brand/site.webmanifest",
   icons: {
     icon: [
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
     apple: "/brand/apple-touch-icon.png",
   },
   openGraph: {
-    title: "All-Purpose Apps | Custom Software for Businesses and Big Ideas",
-    description: "Your ideas. Made from scratch. Websites, web apps, mobile apps, desktop apps, and original software products.",
+    title: "All-Purpose Apps | Digital Solutions for Hospitality",
+    description: "Your ideas. Made from scratch. Websites, digital menus, marketing and custom software for hospitality.",
     url: "https://allpurposeapps.com",
     siteName: "All-Purpose Apps",
     type: "website",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "All-Purpose Apps | Custom Software for Businesses and Big Ideas",
+    title: "All-Purpose Apps | Digital Solutions for Hospitality",
     description: "Your ideas. Made from scratch.",
     images: ["/brand/share-card-1200x630.png"],
   },

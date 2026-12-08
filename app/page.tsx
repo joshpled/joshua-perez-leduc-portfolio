@@ -1,372 +1,95 @@
-import ProjectGallery from "./project-gallery";
-import {
-  ArrowDownRight,
-  ArrowRight,
-  Braces,
-  CalendarClock,
-  Check,
-  Cloud,
-  CodeXml,
-  Database,
-  FileSignature,
-  HeartHandshake,
-  Layers3,
-  LayoutDashboard,
-  LockKeyhole,
-  Smartphone,
-  Sparkles,
-  WalletCards,
-} from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 
-const services = [
-  {
-    icon: Layers3,
-    title: "Websites & web apps",
-    details: ["Marketing and company websites", "Dashboards and web applications", "Platforms and integrations"],
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile & desktop apps",
-    details: ["iOS and Android products", "Desktop experiences", "Shared cross-platform systems"],
-  },
-  {
-    icon: Sparkles,
-    title: "Original products",
-    details: ["Product definition", "Prototypes and internal tools", "Full-cycle engineering"],
-  },
+const offers = [
+  { number: "01", category: "Design", title: "Menus & marketing", description: "One digital menu or promotional asset that looks as good on a phone as it does in your space.", price: "$175", label: "Starting at", action: "Discuss design" },
+  { number: "02", category: "Web", title: "One-page website", description: "Your best first impression online: hours, menu, contact and booking links, built mobile-first.", price: "$350", label: "Starting at", action: "Discuss a website" },
+  { number: "03", category: "Systems", title: "Custom automation", description: "Make one repetitive task easier with a focused custom tool: event inquiries, forms, dashboards or handoffs.", price: "$750+", label: "Project range", action: "Discuss a workflow" },
 ];
 
-const supportingProjects = [
-  {
-    number: "03",
-    icon: LayoutDashboard,
-    name: "Wedding Dashboard",
-    type: "Operations dashboard · Realtime collaboration",
-    description:
-      "A shared operations board that turns wedding planning into one coordinated view of vendors, payments, tasks, documents, and day-of timing.",
-    proof: [
-      "Realtime shared state across collaborators",
-      "Payment ledger with duplicate safeguards",
-      "Document uploads and change attribution",
-    ],
-    stack: "JavaScript · Supabase · GitHub Pages",
-    status: "Single-event operations tool",
-  },
-  {
-    number: "04",
-    icon: FileSignature,
-    name: "Builtproof",
-    type: "SaaS platform · Workflow engineering",
-    description:
-      "A mobile-first business workspace for tradespeople to manage customers and jobs, create professional documents, and keep work moving in English or Spanish.",
-    proof: [
-      "Customer and job pipeline",
-      "PDF proposals, invoices, and receipts",
-      "Bilingual interface and signature workflows",
-    ],
-    stack: "Next.js · TypeScript · Supabase",
-    status: "Product build in progress",
-  },
-  {
-    number: "05",
-    icon: WalletCards,
-    name: "Lanes",
-    type: "Consumer finance · Cross-platform product",
-    description:
-      "A calm money-management product that separates income into Bills, Spending, and Savings, then surfaces one trustworthy safe-to-spend number.",
-    proof: [
-      "Three-lane allocation model",
-      "Payday splits and savings goals",
-      "Expo app plus clickable product demo",
-    ],
-    stack: "Expo · React Native · Supabase · Zustand",
-    status: "Prototype and product demo",
-  },
-  {
-    number: "06",
-    icon: CalendarClock,
-    name: "When",
-    type: "Native iOS · Social scheduling",
-    description:
-      "A native iPhone app that helps groups stop negotiating schedules in chat: propose times, compare availability, vote, lock a plan, and add it to calendars.",
-    proof: [
-      "Smart Suggest with poll fallback",
-      "Calendar, contacts, QR, and invitation flows",
-      "Local-first data with tested state rules",
-    ],
-    stack: "SwiftUI · SwiftData · EventKit · Supabase",
-    status: "Native iOS product build",
-  },
-  {
-    number: "07",
-    icon: HeartHandshake,
-    name: "Noir",
-    type: "Cross-platform mobile · Social product",
-    description:
-      "A dating-app prototype exploring nearby discovery, saved profiles, connections, and messaging from one shared cross-platform codebase.",
-    proof: [
-      "Responsive web, iOS, and Android foundation",
-      "Supabase-ready authentication and data boundary",
-      "Shared TypeScript routing and component system",
-    ],
-    stack: "Expo · React Native · TypeScript · Supabase",
-    status: "Prototype · Backend integration planned",
-  },
+const examples = [
+  { name: "Boothline", label: "Independent concept · Events", description: "Mobile-first song requests and a host workspace for live events. Interactive product concept; production path documented." },
+  { name: "Gatherroll", label: "Private event application", description: "A browser-based guest photo experience, designed to collect event memories without requiring an app-store download." },
 ];
 
-const deliveryProcess = [
-  ["01", "Frame", "Agree on the outcome, audience, constraints, and risks."],
-  ["02", "Shape", "Define the product flow and a clear technical plan."],
-  ["03", "Build", "Review working software in small steps, with tradeoffs explained."],
-  ["04", "Verify", "Test key paths, document the system, and hand it over."],
+const steps = [
+  ["01", "Tell me what you need.", "One conversation to find the right scope."],
+  ["02", "Agree on the plan.", "Clear deliverables and a price before work."],
+  ["03", "Review and handoff.", "See it working and know how to use it."],
 ];
+
+function EventDemo() {
+  return <div className="hp-demo">
+    <div className="hp-screen" aria-label="Illustrative event dashboard with fictional records">
+      <div className="hp-screen-head"><strong>EVENT DESK</strong><span>Sample workspace</span></div>
+      <div className="hp-screen-body">
+        <p className="hp-screen-label">INQUIRY TRACKER</p>
+        <h4>Event inquiries</h4>
+        <div className="hp-screen-row"><div><strong>Anniversary dinner</strong><span>Jun 12 · 20 guests</span></div><span className="hp-status hp-status-warm">New</span></div>
+        <div className="hp-screen-row"><div><strong>Team gathering</strong><span>Jun 19 · 32 guests</span></div><span className="hp-status">In review</span></div>
+        <div className="hp-screen-row"><div><strong>Birthday reception</strong><span>Jul 03 · 15 guests</span></div><span className="hp-status">Follow up</span></div>
+      </div>
+      <div className="hp-screen-caption">Illustrative interface · Fictional records</div>
+    </div>
+  </div>;
+}
 
 export default function Home() {
   return (
-    <main>
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="All-Purpose Apps, home">
-          <picture>
-            <source media="(max-width: 720px)" srcSet="/brand/symbol-primary.svg" />
-            <img className="wordmark-logo" src="/brand/horizontal-primary.svg" alt="" />
-          </picture>
-        </a>
-        <nav aria-label="Primary navigation">
-          <a href="#work">Work</a>
-          <a href="#services">Services</a>
-          <a href="#about">About</a>
-          <a className="nav-cta" href="/contact">
-            Start a conversation <ArrowRight aria-hidden="true" />
+    <main className="hp" id="top">
+      <header className="hp-header">
+        <div className="hp-shell hp-header-inner">
+          <a href="#top" className="hp-brand" aria-label="All-Purpose Apps home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="hp-logo" src="/brand/horizontal-primary.svg" alt="All-Purpose Apps" width="1746" height="400" />
           </a>
-        </nav>
+          <nav aria-label="Primary navigation" className="hp-nav">
+            <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a>
+          </nav>
+          <a href="/contact" className="hp-button hp-header-cta">Let&apos;s talk <ArrowUpRight aria-hidden="true" /></a>
+        </div>
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-main">
-          <div className="hero-content">
-            <p className="eyebrow">
-              <span /> All-purpose skills. Built for your purpose.
-            </p>
-            <h1>
-              Your ideas.{" "}<em>Made from scratch.</em>
-            </h1>
-            <p className="hero-copy">
-              I&apos;m Josh, the developer behind All-Purpose Apps.
-              I build custom software for businesses and big ideas.
-            </p>
-            <div className="hero-actions">
-              <a className="primary-link" href="#work">
-                View selected work <ArrowRight aria-hidden="true" />
-              </a>
-              <a className="text-link" href="#services">
-                Explore services <ArrowDownRight aria-hidden="true" />
-              </a>
-            </div>
+      <section className="hp-hero" aria-labelledby="hp-title">
+        <div className="hp-shell hp-hero-grid">
+          <div className="hp-hero-copy">
+            <p className="hp-kicker"><span className="hp-dot" />New York City · Founder-led digital studio</p>
+            <h1 id="hp-title">Digital solutions<br /> <span>for hospitality.</span></h1>
+            <p className="hp-tagline">Your ideas. <em>Made from scratch.</em></p>
+            <p className="hp-lead">Websites, digital menus, marketing and custom software for the people who make every guest feel at home.</p>
+            <div className="hp-actions"><a className="hp-button" href="/contact">Start a project <ArrowUpRight aria-hidden="true" /></a><a className="hp-button hp-button-outline" href="#services">Explore services <ArrowDownRight aria-hidden="true" /></a></div>
           </div>
-
-          <div className="hero-brand">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/badge-primary.svg"
-              alt="All-Purpose Apps — build, launch, grow; ideas into apps"
-            />
-          </div>
-        </div>
-
-        <div className="credibility-rail" aria-label="Portfolio highlights">
-          <span><strong>07</strong> selected products</span>
-          <span><strong>From scratch</strong> through launch</span>
-          <span><strong>All-purpose</strong> across platforms</span>
+          <aside className="hp-ticket" aria-label="What we make">
+            <div className="hp-ticket-top"><span>THE STUDIO / MADE TO ORDER</span><span>NYC</span></div>
+            <p className="hp-ticket-number">01 / WHAT WE MAKE</p>
+            <h2>Good service starts<br /> before the door.</h2>
+            <div className="hp-ticket-rows"><a href="#offer-02"><span>01</span><strong>Websites</strong><ArrowUpRight aria-hidden="true" /></a><a href="#offer-01"><span>02</span><strong>Menus &amp; marketing</strong><ArrowUpRight aria-hidden="true" /></a><a href="#offer-03"><span>03</span><strong>Workflow automation</strong><ArrowUpRight aria-hidden="true" /></a></div>
+            <div className="hp-ticket-bottom">Guest-facing <span>+</span> Behind the scenes</div>
+          </aside>
         </div>
       </section>
+      <div className="hp-rail"><div className="hp-shell hp-rail-inner"><span>Independent restaurants</span><span>Bars &amp; nightlife</span><span>Event spaces</span></div></div>
 
-      <section className="work-section" id="work">
-        <div className="section-header">
-          <div>
-            <p className="section-label">Selected work</p>
-            <h2>Products shaped around real needs.</h2>
-          </div>
-          <p>
-            Seven products across web, mobile, and cloud—with capabilities and build stages shown.
-          </p>
+      <section className="hp-shell hp-section" id="services">
+        <div className="hp-section-head"><div><p className="hp-kicker">01 / The essentials</p><h2>Small projects.<br />Meaningful upgrades.</h2></div><p>Clear scope, direct communication and a deliverable you can actually use.</p></div>
+        <div className="hp-offers">
+          {offers.map(offer => <article className="hp-offer" id={`offer-${offer.number}`} key={offer.number}><p className="hp-kicker">{offer.number} · {offer.category}</p><h3>{offer.title}</h3><p className="hp-offer-description">{offer.description}</p><div className="hp-price"><span>{offer.label}</span><strong>{offer.price}</strong></div><a className="hp-text-link" href="/contact">{offer.action} <ArrowRight aria-hidden="true" /></a></article>)}
         </div>
-
-        <ProjectGallery names={["Boothline", "Gatherroll", ...supportingProjects.map(({ name }) => name)]}>
-          <article className="case-study featured-case">
-            <div className="case-copy">
-              <div className="case-meta"><span>01</span><span>Featured product</span></div>
-              <p className="case-type">Event platform · Product engineering</p>
-              <h3>Boothline</h3>
-              <p className="case-status">Interactive product concept · Production path documented</p>
-              <p className="case-summary">
-                A reusable song-request platform with a host workspace and mobile-first guest pages.
-              </p>
-              <div className="case-scope">
-                <div><span>Challenge</span><p>Make live song requests easy for guests and manageable for hosts across different event types.</p></div>
-                <div><span>Solution</span><p>One product system for event creation, branded guest pages, QR sharing, search, and live queue operations.</p></div>
-              </div>
-              <ul className="proof-list">
-                <li><Check />Fuzzy matching across a 10,000-song catalog</li>
-                <li><Check />Cross-tab synchronization with guarded request rules</li>
-                <li><Check />Timezone-aware scheduling and reusable event themes</li>
-              </ul>
-              <p className="case-stack">React · TypeScript · Product design · Responsive web</p>
-            </div>
-            <div className="case-visual boothline-visual">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/projects/boothline-dashboard.png" alt="Boothline event dashboard showing event and request activity" />
-              <span>Host workspace</span>
-            </div>
-          </article>
-
-          <article className="case-study camera-case">
-            <div className="case-copy">
-              <div className="case-meta"><span>02</span><span>Event utility</span></div>
-              <p className="case-type">Guest photography · Mobile cloud application</p>
-              <h3>Gatherroll</h3>
-              <p className="case-status">Private event application · Built for mobile browsers</p>
-              <p className="case-summary">
-                A private, disposable-camera-style experience for wedding guests, with event controls and direct cloud delivery.
-              </p>
-              <div className="case-scope">
-                <div><span>Challenge</span><p>Collect candid guest photos without requiring an app-store download or a complicated upload flow.</p></div>
-                <div><span>Solution</span><p>A mobile-first capture experience with photo limits, previews, private administration, and Google Drive delivery.</p></div>
-              </div>
-              <ul className="proof-list">
-                <li><Check />Google OAuth and Drive upload integration</li>
-                <li><Check />Secure sessions, password rotation, and D1 persistence</li>
-                <li><Check />Installable experience with offline fallback</li>
-              </ul>
-              <p className="case-stack">React · OAuth · Cloudflare · Google Drive</p>
-            </div>
-            <div className="case-visual camera-visual">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/projects/event-camera-icon.png" alt="Gatherroll application icon" width={1024} height={1024} />
-              <div className="visual-note">
-                <Smartphone aria-hidden="true" />
-                <span>Designed around the phone already in every guest&apos;s hand</span>
-              </div>
-            </div>
-          </article>
-
-          {supportingProjects.map(({ number, icon: Icon, name, type, description, proof, stack, status }) => (
-            <article className="case-study supporting-case" key={name}>
-              <div className="case-copy">
-                <div className="case-meta"><span>{number}</span><span>Selected product</span></div>
-                <p className="case-type">{type}</p>
-                <h3>{name}</h3>
-                <p className="case-status">{status}</p>
-                <p className="case-summary">{description}</p>
-                <ul className="proof-list">
-                  {proof.map((item) => <li key={item}><Check aria-hidden="true" />{item}</li>)}
-                </ul>
-                <p className="case-stack">{stack}</p>
-              </div>
-              <div className="project-artwork" aria-hidden="true">
-                <span className="artwork-number">{number}</span>
-                <Icon />
-                <span className="artwork-name">{name}</span>
-              </div>
-            </article>
-          ))}
-        </ProjectGallery>
+        <p className="hp-fine">Illustrative starting prices, subject to scope and confirmation. Hosting, third-party subscriptions and ongoing support are separate.</p>
       </section>
 
-      <section className="services-section" id="services">
-        <div className="section-header">
-          <div>
-            <p className="section-label">What I build</p>
-            <h2>One versatile partner. Whatever the platform.</h2>
-          </div>
-          <p>
-            Bring the goal or rough sketch. I&apos;ll help choose the platform and build it.
-          </p>
-        </div>
-        <div className="service-grid">
-          {services.map(({ icon: Icon, title, details }, index) => (
-            <article key={title}>
-              <div className="service-icon"><Icon aria-hidden="true" /></div>
-              <span className="service-number">0{index + 1}</span>
-              <h3>{title}</h3>
-              <ul>{details.map((detail) => <li key={detail}><Check />{detail}</li>)}</ul>
-            </article>
-          ))}
-        </div>
+      <section className="hp-work hp-section" id="work"><div className="hp-shell">
+        <div className="hp-section-head"><div><p className="hp-kicker">02 / Selected work</p><h2>Built for the way<br />service really works.</h2></div><p>Examples of hospitality-relevant product thinking, with clear development stages.</p></div>
+        <article className="hp-feature"><div className="hp-feature-copy"><p className="hp-kicker">Hospitality · Working prototype</p><h3>Private event inquiry workspace</h3><p>A local V1 designed to organize event requests and staff follow-up in one place. The goal: fewer loose ends between first inquiry and event day.</p><p className="hp-project-label">Synthetic-data preview · Not a live release</p></div><EventDemo /></article>
+        <div className="hp-examples">{examples.map(example => <article key={example.name}><p className="hp-kicker">{example.label}</p><h3>{example.name}</h3><p>{example.description}</p></article>)}</div>
+      </div></section>
+
+      <section className="hp-shell hp-section" id="about">
+        <div className="hp-founder"><div><p className="hp-kicker">03 / Meet the maker</p><h2>I know that hospitality doesn&apos;t stop when the doors close.</h2></div><div className="hp-founder-body"><p>I&apos;m Joshua Perez Leduc, the founder and developer behind All-Purpose Apps. Working in hospitality has taught me what happens behind the scenes: small teams wearing many hats, busy shifts and details that have to be right.</p><p>I bring that same attention to digital work. You work directly with me, from a quick menu update to a custom tool that fits the way your team operates. Good technology should make service easier, not add another thing to manage.</p><p className="hp-signature"><strong>Joshua Perez Leduc</strong><span>Founder · All-Purpose Apps LLC</span></p></div></div>
+        <ol className="hp-process">{steps.map(([number, title, description]) => <li key={number}><span>{number}</span><div><strong>{title}</strong><p>{description}</p></div></li>)}</ol>
       </section>
 
-      <section className="process-section">
-        <div className="process-intro">
-          <p className="section-label light">How it gets made</p>
-          <h2>Built carefully, from the first measure.</h2>
-          <p>
-            Understand what&apos;s being built, why it matters, and what comes next.
-          </p>
-        </div>
-        <ol className="process-list">
-          {deliveryProcess.map(([number, title, text]) => (
-            <li key={number}>
-              <span>{number}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="about-section" id="about">
-        <div className="about-heading">
-          <p className="section-label">The company</p>
-          <h2>Broad capability. Personal attention.</h2>
-        </div>
-        <div className="about-copy">
-          <p className="about-lead">
-            I&apos;m Joshua Perez Leduc. At All-Purpose Apps, you work directly with the developer building your product.
-          </p>
-          <p>
-            Like all-purpose flour, the company adapts to the job at hand.
-            The standard stays the same: clear decisions, dependable behavior, and work you can understand.
-          </p>
-          <div className="principles">
-            <div><LockKeyhole /><span><strong>Risk made explicit</strong>Security and data tradeoffs are documented and matched to the product stage.</span></div>
-            <div><Database /><span><strong>Built for the real flow</strong>Architecture follows the actual product need and its constraints.</span></div>
-            <div><CodeXml /><span><strong>Made understandable</strong>Documentation and explanation are part of the finished work.</span></div>
-          </div>
-          <div className="technology-list" aria-label="Technology experience">
-            <span><CodeXml /> React / TypeScript</span>
-            <span><Database /> Next.js / Supabase</span>
-            <span><Smartphone /> SwiftUI / iOS</span>
-            <span><Braces /> Expo / React Native</span>
-            <span><Cloud /> Cloudflare / D1</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="contact-section" id="contact">
-        <div>
-          <p className="section-label light"><span /> Available for select engagements</p>
-          <h2>Bring the idea. Let&apos;s make it real.</h2>
-        </div>
-        <div className="contact-bottom">
-          <p>
-            Tell me what you want to build or improve. Let&apos;s find the clearest way forward.
-          </p>
-          <a className="contact-invite" href="/contact">
-            <span>Tell me what you have in mind</span>
-            <strong>Start a conversation</strong>
-            <ArrowRight aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-
-      <footer>
-        <a className="footer-mark" href="#top" aria-label="All-Purpose Apps, back to top">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/horizontal-primary.svg" alt="" />
-        </a>
-        <p>By Joshua Perez Leduc</p>
-        <p>Web · Mobile · Desktop · Products</p>
-        <a href="#top">Back to top <ArrowDownRight aria-hidden="true" /></a>
-      </footer>
+      <section className="hp-contact hp-section" id="contact"><div className="hp-shell hp-contact-inner"><div><p className="hp-kicker">04 / Let&apos;s get to work</p><h2>What&apos;s on your plate?</h2><p>Tell me what you&apos;re trying to improve. We can start small and build from there.</p></div><div className="hp-contact-actions"><a href="/contact" className="hp-button hp-button-light">Start a conversation <ArrowUpRight aria-hidden="true" /></a><a className="hp-email" href="mailto:info@allpurposeapps.com">info@allpurposeapps.com</a></div></div></section>
+      <footer className="hp-footer"><div className="hp-shell hp-footer-inner"><span>© All-Purpose Apps LLC · New York City</span><a href="#top">Back to top ↑</a></div></footer>
     </main>
   );
 }
