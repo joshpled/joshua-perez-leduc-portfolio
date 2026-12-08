@@ -463,3 +463,51 @@ footer > a:last-child svg { width: 17px; transform: rotate(180deg); }
   .hp .hp-screen-body { padding:13px; }
 }
 @media(prefers-reduced-motion:reduce){.hp .hp-button { transition:none; }}
+
+/* Portfolio proof — private case-study review branch. */
+.hp .hp-case-list { display:grid; gap:36px; }
+.hp .hp-case { border:1px solid var(--hp-line); background:var(--hp-cream); min-width:0; }
+.hp .hp-case-head { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); align-items:end; gap:24px; padding:clamp(22px,4vw,44px); }
+.hp .hp-case-head h3 { margin-top:9px; font-size:clamp(2.6rem,4.2vw,4.3rem); }
+.hp .hp-case-head > p { color:var(--hp-muted); line-height:1.6; max-width:36ch; }
+.hp .hp-case-description { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--hp-line); }
+.hp .hp-case-description > div { padding:clamp(20px,3vw,34px) clamp(22px,4vw,44px); }
+.hp .hp-case-description > div + div { border-left:1px solid var(--hp-line); }
+.hp .hp-case-description p:nth-child(2) { margin-top:8px; font-size:.94rem; line-height:1.64; color:var(--hp-muted); }
+.hp .hp-case-proof { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 20px; padding:12px clamp(22px,4vw,44px); border-block:1px solid var(--hp-line); background:#e9e8dd; }
+.hp .hp-case-proof > span:nth-child(2) { font-size:.74rem; font-weight:600; color:var(--hp-muted); }
+.hp .hp-app-shots,.hp .hp-compare,.hp .hp-mobile-compare { display:grid; gap:clamp(13px,2.2vw,26px); padding:clamp(16px,3vw,32px); background:#e8eadf; align-items:start; }
+.hp .hp-app-shots { grid-template-columns:minmax(0,1fr) minmax(0,.29fr); }
+.hp .hp-compare { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.hp .hp-mobile-compare { grid-template-columns:repeat(2,minmax(0,290px)); justify-content:center; }
+.hp .hp-case-image { margin:0; min-width:0; }
+.hp .hp-case-image a { display:block; border:1px solid #b9c5b8; box-shadow:0 7px 20px rgba(16,44,34,.12); overflow:hidden; background:white; }
+.hp .hp-case-image img { display:block; width:100%; height:auto; object-fit:contain; }
+.hp .hp-case-image figcaption { display:flex; justify-content:space-between; align-items:center; gap:4px; color:var(--hp-muted); padding-top:9px; font-size:.74rem; line-height:1.4; font-weight:650; }
+.hp .hp-case-image figcaption svg { flex:0 0 14px; width:14px; height:14px; }
+.hp .hp-more-proof { border-top:1px solid var(--hp-line); }
+.hp .hp-more-proof summary { font-size:.85rem; font-weight:700; color:var(--hp-green); padding:16px clamp(22px,4vw,44px); min-height:48px; cursor:pointer; }
+.hp .hp-more-proof summary:focus-visible { outline:3px solid var(--hp-clay); outline-offset:-4px; }
+.hp .hp-more-proof[open] summary { border-bottom:1px solid var(--hp-line); }
+.hp .hp-examples-heading { margin-top:42px; }
+@media(max-width:720px){
+  .hp .hp-case-head,.hp .hp-case-description { grid-template-columns:1fr; gap:13px; }
+  .hp .hp-case-description { gap:0; }
+  .hp .hp-case-description > div + div { border-left:0; border-top:1px solid var(--hp-line); }
+  .hp .hp-case-proof { align-items:flex-start; flex-direction:column; }
+  .hp .hp-app-shots,.hp .hp-compare { grid-template-columns:1fr; }
+  .hp .hp-app-shots > figure:nth-child(2) { width:min(100%,310px); justify-self:center; }
+  .hp .hp-mobile-compare { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .hp .hp-case-image figcaption { font-size:.7rem; }
+}
+
+/* Matched live-site comparisons: show the appropriate capture at each viewport. */
+.hp .hp-compare-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:7px 22px; border-top:1px solid var(--hp-line); padding:18px clamp(22px,4vw,44px); }
+.hp .hp-compare-heading h4 { margin:0; font-size:1.1rem; font-weight:750; color:var(--hp-green); }
+.hp .hp-compare-heading p { margin:0; color:var(--hp-muted); font-size:.84rem; line-height:1.5; }
+.hp .hp-compare-mobile { display:none; }
+@media(max-width:720px){
+  .hp .hp-compare-desktop { display:none; }
+  .hp .hp-compare-mobile { display:grid; }
+  .hp .hp-compare-heading { align-items:flex-start; flex-direction:column; }
+}

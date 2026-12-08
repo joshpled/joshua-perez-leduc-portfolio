@@ -17,19 +17,36 @@ const steps = [
   ["03", "Review and handoff.", "See it working and know how to use it."],
 ];
 
-function EventDemo() {
-  return <div className="hp-demo">
-    <div className="hp-screen" aria-label="Illustrative event dashboard with fictional records">
-      <div className="hp-screen-head"><strong>EVENT DESK</strong><span>Sample workspace</span></div>
-      <div className="hp-screen-body">
-        <p className="hp-screen-label">INQUIRY TRACKER</p>
-        <h4>Event inquiries</h4>
-        <div className="hp-screen-row"><div><strong>Anniversary dinner</strong><span>Jun 12 · 20 guests</span></div><span className="hp-status hp-status-warm">New</span></div>
-        <div className="hp-screen-row"><div><strong>Team gathering</strong><span>Jun 19 · 32 guests</span></div><span className="hp-status">In review</span></div>
-        <div className="hp-screen-row"><div><strong>Birthday reception</strong><span>Jul 03 · 15 guests</span></div><span className="hp-status">Follow up</span></div>
-      </div>
-      <div className="hp-screen-caption">Illustrative interface · Fictional records</div>
-    </div>
+function CaseImage({ src, alt, width, height, label }: { src: string; alt: string; width: number; height: number; label: string }) {
+  return <figure className="hp-case-image">
+    <a href={src} target="_blank" rel="noreferrer" aria-label={`Open full-size ${label.toLowerCase()}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+    </a>
+    <figcaption>{label}<ArrowUpRight aria-hidden="true" /></figcaption>
+  </figure>;
+}
+
+function HospitalityCaseStudies() {
+  return <div className="hp-case-list">
+    <article className="hp-case">
+      <div className="hp-case-head"><div><p className="hp-kicker">01 / Custom software · Working V1</p><h3>F.Y.C. Events Manager</h3></div><p>From the first inquiry to event day, a single workspace designed for the people running the show.</p></div>
+      <div className="hp-case-description"><div><p className="hp-kicker">The challenge</p><p>Private events have many moving parts: inquiries, estimates, contracts, payment milestones, timelines and service preparation.</p></div><div><p className="hp-kicker">The solution</p><p>A booking pipeline, calendar and daily staff brief in a desktop and mobile workspace, with a separate training environment for practice.</p></div></div>
+      <div className="hp-case-proof"><span className="hp-kicker">Actual application</span><span>Fictional training data · Integrations off · Not a production release</span></div>
+      <div className="hp-app-shots"><CaseImage src="/case-studies/events-board-desktop.png" alt="Actual Events Manager training board with four booking stages and fictional event cards" width={1440} height={900} label="Booking pipeline · Desktop" /><CaseImage src="/case-studies/events-today-mobile.png" alt="Actual Events Manager training interface on mobile, with service priorities and fictional tasks" width={390} height={844} label="Service desk · Mobile" /></div>
+      <details className="hp-more-proof"><summary>See the calendar and mobile booking board</summary><div className="hp-app-shots"><CaseImage src="/case-studies/events-calendar-desktop.png" alt="Actual training calendar for fictional events" width={1440} height={900} label="Calendar · Desktop" /><CaseImage src="/case-studies/events-board-mobile.png" alt="Actual events booking queue on a phone with fictional records" width={390} height={844} label="Booking pipeline · Mobile" /></div></details>
+    </article>
+    <article className="hp-case">
+      <div className="hp-case-head"><div><p className="hp-kicker">02 / Website design &amp; development</p><h3>F.Y.C. website redesign</h3></div><p>Same venue, a reimagined guest experience — from discovering the restaurant to planning a private event.</p></div>
+      <div className="hp-case-description"><div><p className="hp-kicker">The challenge</p><p>The current website introduces the venue through video and dense event copy, with key guest actions spread across the experience.</p></div><div><p className="hp-kicker">The proposed upgrade</p><p>A distinctive editorial layout, clear navigation, prominent reservations and menus, plus an event page with venue imagery, an events deck and a direct inquiry path.</p></div></div>
+      <div className="hp-case-proof"><span className="hp-kicker">Current website / Proposed redesign</span><span>Actual live-site and local-build captures · Same viewport · Not yet launched</span></div>
+      <div className="hp-compare-heading"><h4>Homepage</h4><p>A clearer first impression, with the venue&apos;s identity and booking actions front and center.</p></div>
+      <div className="hp-compare hp-compare-desktop"><CaseImage src="/case-studies/homepage-before-desktop.png" alt="Current live F.Y.C. homepage with a video hero and navigation" width={1440} height={900} label="Before · Current live site" /><CaseImage src="/case-studies/homepage-after-desktop.png" alt="Proposed F.Y.C. homepage with editorial typography and prominent reserve and menu buttons" width={1440} height={900} label="After · Proposed redesign" /></div>
+      <div className="hp-mobile-compare hp-compare-mobile"><CaseImage src="/case-studies/homepage-before-mobile.png" alt="Current live F.Y.C. homepage on mobile" width={390} height={844} label="Before · Current live site" /><CaseImage src="/case-studies/homepage-after-mobile.png" alt="Proposed F.Y.C. homepage on mobile, with reserve and menu actions" width={390} height={844} label="After · Proposed redesign" /></div>
+      <div className="hp-compare-heading"><h4>Private events</h4><p>From a story-led introduction to a photo-led page with clear next steps for event inquiries.</p></div>
+      <div className="hp-compare hp-compare-desktop"><CaseImage src="/case-studies/website-before-desktop.png" alt="Current live F.Y.C. private dining and events page with centered long-form text" width={1440} height={900} label="Before · Current live site" /><CaseImage src="/case-studies/website-after-desktop.png" alt="Proposed F.Y.C. private-events page with venue photography, event details and inquiry and PDF deck actions" width={1440} height={900} label="After · Proposed redesign" /></div>
+      <div className="hp-mobile-compare hp-compare-mobile"><CaseImage src="/case-studies/website-before-mobile.png" alt="Current live F.Y.C. private events page on mobile" width={390} height={844} label="Before · Current live site" /><CaseImage src="/case-studies/website-after-mobile.png" alt="Proposed F.Y.C. private events page on mobile with venue photography and a persistent inquiry action" width={390} height={844} label="After · Proposed redesign" /></div>
+    </article>
   </div>;
 }
 
@@ -78,9 +95,9 @@ export default function Home() {
       </section>
 
       <section className="hp-work hp-section" id="work"><div className="hp-shell">
-        <div className="hp-section-head"><div><p className="hp-kicker">02 / Selected work</p><h2>Built for the way<br />service really works.</h2></div><p>Examples of hospitality-relevant product thinking, with clear development stages.</p></div>
-        <article className="hp-feature"><div className="hp-feature-copy"><p className="hp-kicker">Hospitality · Working prototype</p><h3>Private event inquiry workspace</h3><p>A local V1 designed to organize event requests and staff follow-up in one place. The goal: fewer loose ends between first inquiry and event day.</p><p className="hp-project-label">Synthetic-data preview · Not a live release</p></div><EventDemo /></article>
-        <div className="hp-examples">{examples.map(example => <article key={example.name}><p className="hp-kicker">{example.label}</p><h3>{example.name}</h3><p>{example.description}</p></article>)}</div>
+        <div className="hp-section-head"><div><p className="hp-kicker">02 / Selected work</p><h2>Built for the way<br />service really works.</h2></div><p>Real design and development work, with the actual interface and a clear account of what changed.</p></div>
+        <HospitalityCaseStudies />
+        <div className="hp-examples-heading"><p className="hp-kicker">Additional projects</p></div><div className="hp-examples">{examples.map(example => <article key={example.name}><p className="hp-kicker">{example.label}</p><h3>{example.name}</h3><p>{example.description}</p></article>)}</div>
       </div></section>
 
       <section className="hp-shell hp-section" id="about">
