@@ -33,6 +33,8 @@
 
 ## Decisions log
 
+- 2026-12-08 — Owner-approved standard price ranges and a separate, limited founding-client offer for the first three qualifying clients total. Standard prices are estimates; founding projects are tightly scoped, subject to availability, and not guaranteed. Preserve the existing contact flow and case studies.
+
 - 2026-12-07 — Approved real-world case study release replaces the illustrative event card with actual isolated training UI captures and matched captures of the actual current live website and proposed local redesign (homepage and private events); no real guest records or account connections. Founder portrait removed at owner request; the founder section is text-only until a professional photograph is available. On December 8, the owner confirmed client publication permission and authorized release. Only the final reviewed tree is published, without draft portrait history. See ADR 013.
 
 - 2026-12-07 — Create the local `review/hospitality-redesign` branch from deployed production commit e6bb07d with hospitality-first positioning, a prominent original tagline and verified brand mark; keep the event workspace anonymized with fictional examples, retain the existing contact route, and require explicit approval before any push or deployment. See ADR 012.

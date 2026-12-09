@@ -1,9 +1,18 @@
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 
 const offers = [
-  { number: "01", category: "Design", title: "Menus & marketing", description: "One digital menu or promotional asset that looks as good on a phone as it does in your space.", price: "$175", label: "Starting at", action: "Discuss design" },
-  { number: "02", category: "Web", title: "One-page website", description: "Your best first impression online: hours, menu, contact and booking links, built mobile-first.", price: "$350", label: "Starting at", action: "Discuss a website" },
-  { number: "03", category: "Systems", title: "Custom automation", description: "Make one repetitive task easier with a focused custom tool: event inquiries, forms, dashboards or handoffs.", price: "$750+", label: "Project range", action: "Discuss a workflow" },
+  { number: "01", category: "Design", title: "Menus & marketing", description: "A digital menu or promotional asset that looks as good on a phone as it does in your space.", price: "$250–$400", label: "Project range", action: "Discuss design" },
+  { number: "02", category: "Web", title: "One-page website", description: "A mobile-first landing page with your essential information, menu, contact and booking links.", price: "$650–$950", label: "Project range", action: "Discuss a one-page site" },
+  { number: "03", category: "Web", title: "Full restaurant website", description: "A thoughtfully structured multi-page website for your venue, menus, events and reservations.", price: "$1,500–$3,500", label: "Project range", action: "Discuss a full website" },
+  { number: "04", category: "Systems", title: "Simple automation", description: "A focused tool to make a repetitive task easier: inquiries, forms, dashboards or handoffs.", price: "$1,250", label: "From", action: "Discuss a workflow" },
+  { number: "05", category: "Systems", title: "Custom management platform", description: "A purpose-built workspace for your team, with features and delivery milestones defined together.", price: "$3,500", label: "From · Subject to scoping", action: "Discuss a platform" },
+  { number: "06", category: "Support", title: "Ongoing maintenance", description: "Planned website updates, routine checks and ongoing support around an agreed monthly scope.", price: "$99–$250", label: "Per month", action: "Discuss maintenance" },
+];
+
+const foundingOffers = [
+  { title: "Menu or promotion", price: "$175", description: "One digital menu or promotional asset, using supplied content." },
+  { title: "One-page website", price: "$350", description: "One focused page with supplied content and essential links." },
+  { title: "Simple automation", price: "$750", description: "One straightforward workflow, with a defined scope and deliverable." },
 ];
 
 const examples = [
@@ -73,13 +82,13 @@ export default function Home() {
             <h1 id="hp-title">Digital solutions<br /> <span>for hospitality.</span></h1>
             <p className="hp-tagline">Your ideas. <em>Made from scratch.</em></p>
             <p className="hp-lead">Websites, digital menus, marketing and custom software for the people who make every guest feel at home.</p>
-            <div className="hp-actions"><a className="hp-button" href="/contact">Start a project <ArrowUpRight aria-hidden="true" /></a><a className="hp-button hp-button-outline" href="#services">Explore services <ArrowDownRight aria-hidden="true" /></a></div>
+            <div className="hp-actions"><a className="hp-button" href="/contact">Start a project <ArrowUpRight aria-hidden="true" /></a><a className="hp-button hp-button-outline" href="#services">Services &amp; pricing <ArrowDownRight aria-hidden="true" /></a></div>
           </div>
           <aside className="hp-ticket" aria-label="What we make">
             <div className="hp-ticket-top"><span>THE STUDIO / MADE TO ORDER</span><span>NYC</span></div>
             <p className="hp-ticket-number">01 / WHAT WE MAKE</p>
             <h2>Good service starts<br /> before the door.</h2>
-            <div className="hp-ticket-rows"><a href="#offer-02"><span>01</span><strong>Websites</strong><ArrowUpRight aria-hidden="true" /></a><a href="#offer-01"><span>02</span><strong>Menus &amp; marketing</strong><ArrowUpRight aria-hidden="true" /></a><a href="#offer-03"><span>03</span><strong>Workflow automation</strong><ArrowUpRight aria-hidden="true" /></a></div>
+            <div className="hp-ticket-rows"><a href="#offer-02"><span>01</span><strong>Websites</strong><ArrowUpRight aria-hidden="true" /></a><a href="#offer-01"><span>02</span><strong>Menus &amp; marketing</strong><ArrowUpRight aria-hidden="true" /></a><a href="#offer-04"><span>03</span><strong>Workflow automation</strong><ArrowUpRight aria-hidden="true" /></a></div>
             <div className="hp-ticket-bottom">Guest-facing <span>+</span> Behind the scenes</div>
           </aside>
         </div>
@@ -88,10 +97,16 @@ export default function Home() {
 
       <section className="hp-shell hp-section" id="services">
         <div className="hp-section-head"><div><p className="hp-kicker">01 / The essentials</p><h2>Small projects.<br />Meaningful upgrades.</h2></div><p>Clear scope, direct communication and a deliverable you can actually use.</p></div>
+        <div className="hp-pricing-intro"><p className="hp-kicker">Standard pricing</p><a className="hp-text-link" href="#founding-clients">See limited founding-client offers <ArrowDownRight aria-hidden="true" /></a></div>
         <div className="hp-offers">
           {offers.map(offer => <article className="hp-offer" id={`offer-${offer.number}`} key={offer.number}><p className="hp-kicker">{offer.number} · {offer.category}</p><h3>{offer.title}</h3><p className="hp-offer-description">{offer.description}</p><div className="hp-price"><span>{offer.label}</span><strong>{offer.price}</strong></div><a className="hp-text-link" href="/contact">{offer.action} <ArrowRight aria-hidden="true" /></a></article>)}
         </div>
-        <p className="hp-fine">Illustrative starting prices, subject to scope and confirmation. Hosting, third-party subscriptions and ongoing support are separate.</p>
+        <p className="hp-fine">Estimated ranges and starting prices, subject to agreed scope and confirmation. Hosting, third-party subscriptions and additional support are separate unless included in your quote.</p>
+        <aside className="hp-founding" id="founding-clients" aria-labelledby="founding-title">
+          <div className="hp-founding-head"><div><p className="hp-kicker">Limited introductory offers</p><h3 id="founding-title">Founding-client pricing.</h3></div><p>Reserved for our first three founding clients only, across all offers. One qualifying, tightly scoped project per client, subject to availability and scope confirmation.</p></div>
+          <div className="hp-founding-offers">{foundingOffers.map(offer => <article key={offer.title}><h4>{offer.title}</h4><strong>{offer.price}</strong><p>{offer.description}</p></article>)}</div>
+          <div className="hp-founding-footer"><p>Not an unlimited service or a guaranteed rate. Larger projects, extra work and recurring support are quoted separately.</p><a className="hp-button" href="/contact">Ask about founding-client availability <ArrowUpRight aria-hidden="true" /></a></div>
+        </aside>
       </section>
 
       <section className="hp-work hp-section" id="work"><div className="hp-shell">
