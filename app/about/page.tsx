@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { StudioShell } from "@/app/studio-shell";
 
 export const metadata: Metadata = {
@@ -12,8 +13,20 @@ export default function AboutPage() {
   return <StudioShell page="about">
     <section className="page-title about-title">
       <div className="wrap about-title-grid">
-        <div><p className="mono">Founder · All-Purpose Apps</p><h1>I’m Joshua James.</h1></div>
-        <p className="sub">I’ve worked the restaurant floor and written the software. All-Purpose Apps is where those two jobs meet.</p>
+        <div>
+          <p className="mono">Founder · All-Purpose Apps</p>
+          <h1>I’m Joshua James.</h1>
+          <p className="sub">I’ve worked the restaurant floor and written the software. All-Purpose Apps is where those two jobs meet.</p>
+        </div>
+        <Image
+          className="about-portrait"
+          src="/about/joshua-james.webp"
+          alt="Joshua James seated at a bar beside a laptop"
+          width={1440}
+          height={1440}
+          sizes="(max-width: 456px) calc(100vw - 36px), 420px"
+          preload
+        />
       </div>
     </section>
     <section className="wrap section about-story" aria-labelledby="about-story-title">

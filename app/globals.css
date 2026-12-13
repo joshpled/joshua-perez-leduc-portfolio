@@ -26,7 +26,8 @@ footer{background:var(--ink);color:white}.foot{display:flex;justify-content:spac
 .signoff-copy p:not(.mono){font-size:clamp(17px,1.8vw,23px);max-width:34ch;margin:14px 0 17px}
 .about-title{background:var(--lilac)}
 .about-title-grid,.about-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(17px,5vw,75px)}
-.about-title-grid{align-items:end}
+.about-title-grid{align-items:center}
+.about-portrait{display:block;width:100%;max-width:420px;height:auto;justify-self:end;border:2px solid var(--ink)}
 .about-story p:not(.mono){font-size:clamp(17px,1.65vw,21px);margin:1px 0 16px;max-width:44ch}
 .about-actions{display:flex;gap:9px;flex-wrap:wrap;padding-top:3px}
 @media(max-width:760px){
@@ -34,5 +35,6 @@ footer{background:var(--ink);color:white}.foot{display:flex;justify-content:spac
  .studio-signoff,.about-title-grid,.about-story{grid-template-columns:1fr}
  .brand-imprint{padding:16px}
  .brand-imprint img{width:min(100%,205px)}
- .about-title-grid .sub{margin:0}
+ .about-title-grid .sub{margin-top:13px}
+ .about-portrait{justify-self:start}
 }
