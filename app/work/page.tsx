@@ -32,9 +32,9 @@ export default function Page() {
         <div>
         <p className="mono">Design proposal · Not launched</p>
         <h2>F.Y.C. website concept</h2></div>
-        <p>Give guests a clearer path from browsing to booking. This compares the existing site at the time with our proposed private dining page.</p></div>
+        <p>A new front door for the restaurant. The proposed homepage brings reservations, menus, and hours into the first screen.</p></div>
         <div className="compare">
-        <figure><a href="/case-studies/website-before-mobile.png"><img src="/case-studies/website-before-mobile.png" width="390" height="844" loading="lazy" alt="Existing F.Y.C. private dining page at time of capture" /></a><figcaption>Existing site at capture</figcaption></figure>
-        <figure><a href="/case-studies/website-after-mobile.png"><img src="/case-studies/website-after-mobile.png" width="390" height="844" loading="lazy" alt="Proposed private dining web page from All-Purpose Apps" /></a><figcaption>Proposed redesign</figcaption></figure></div></article><Link className="pill" href="/contact">Talk about your project</Link></div>
+        <figure><a href="/case-studies/homepage-before-mobile.png"><img src="/case-studies/homepage-before-mobile.png" width="390" height="844" loading="lazy" alt="Existing F.Y.C. homepage at time of capture" /></a><figcaption>Original homepage</figcaption></figure>
+        <figure><a href="/case-studies/homepage-after-mobile.png"><img src="/case-studies/homepage-after-mobile.png" width="390" height="844" loading="lazy" alt="Proposed F.Y.C. homepage with reservations, menus, and hours" /></a><figcaption>Proposed homepage</figcaption></figure></div></article><Link className="pill" href="/contact">Talk about your project</Link></div>
   </StudioShell>;
 }
