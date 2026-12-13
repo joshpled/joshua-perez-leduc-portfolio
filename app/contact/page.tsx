@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Contact | All-Purpose Apps",
-  description: "Tell Joshua Leduc what you are building or what could work better.",
+  description: "Tell Joshua James what you are building or what could work better.",
   alternates: { canonical: "https://allpurposeapps.com/contact" },
 };
 export default function Page() {
