@@ -18,3 +18,21 @@ footer{background:var(--ink);color:white}.foot{display:flex;justify-content:spac
 
 /* Existing production inquiry component; behavior and API remain untouched. */
 .form fieldset{margin:0;padding:0;border:0;min-width:0}.form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form .form-trap,.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden;white-space:nowrap;padding:0;margin:-1px}.form .field-hint,.form .contact-privacy{font-size:14px;color:#414960;margin-top:8px}.form .spam-check{max-width:100%;margin:9px 0}.form .form-submit{display:inline-flex;align-items:center;min-height:44px;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:100px;padding:6px 16px;font-weight:800;cursor:pointer}.form .form-submit:disabled{opacity:.63;cursor:not-allowed}.form .form-notice,.form .form-feedback:not(:empty){border-left:4px solid var(--blue);padding:7px 11px;background:var(--soft);margin-top:11px}.form .form-notice button{cursor:pointer}.price-cta{margin-top:16px}.legacy-anchor{padding:10px 18px;background:var(--paper);text-align:center;font-size:14px}.legacy-anchor a{display:inline-flex;align-items:center;min-height:36px}.form .form-feedback.success{border-left-color:#1d7554}@media(max-width:500px){.form .form-row{grid-template-columns:1fr;gap:0}}
+
+/* Full approved studio mark and founder page. */
+.studio-signoff{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(20px,7vw,100px);align-items:center;border-bottom:2px solid var(--ink)}
+.brand-imprint{background:var(--soft);border:2px solid var(--ink);display:grid;place-items:center;padding:clamp(25px,5vw,64px) clamp(15px,3vw,45px)}
+.brand-imprint img{width:min(100%,305px);height:auto}
+.signoff-copy p:not(.mono){font-size:clamp(17px,1.8vw,23px);max-width:34ch;margin:14px 0 17px}
+.about-title{background:var(--lilac)}
+.about-title-grid,.about-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(17px,5vw,75px)}
+.about-title-grid{align-items:end}
+.about-story p:not(.mono){font-size:clamp(17px,1.65vw,21px);margin:1px 0 16px;max-width:44ch}
+.about-actions{display:flex;gap:9px;flex-wrap:wrap;padding-top:3px}
+@media(max-width:760px){
+ .nav a:nth-child(4){margin-left:197px}
+ .studio-signoff,.about-title-grid,.about-story{grid-template-columns:1fr}
+ .brand-imprint{padding:16px}
+ .brand-imprint img{width:min(100%,205px)}
+ .about-title-grid .sub{margin:0}
+}

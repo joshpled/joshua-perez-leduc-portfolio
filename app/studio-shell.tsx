@@ -6,6 +6,7 @@ const routes = [
   { href: "/work", label: "Work", key: "work" },
   { href: "/services", label: "Services", key: "services" },
   { href: "/pricing", label: "Pricing", key: "pricing" },
+  { href: "/about", label: "About", key: "about" },
   { href: "/contact", label: "Start a project", key: "contact" },
 ] as const;
 export function StudioShell({ page, children }: { page: "home" | typeof routes[number]["key"]; children: ReactNode }) {
@@ -19,7 +20,7 @@ export function StudioShell({ page, children }: { page: "home" | typeof routes[n
     </div></header>
     <main id="main">{children}</main>
     <footer><div className="wrap foot"><p><strong>All-Purpose Apps</strong> · New York City</p>
-      <div className="links"><Link href="/work">Work</Link><Link href="/pricing">Pricing</Link><Link href="/contact">Contact</Link></div>
+      <div className="links"><Link href="/work">Work</Link><Link href="/pricing">Pricing</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link></div>
     </div></footer>
   </>;
 }

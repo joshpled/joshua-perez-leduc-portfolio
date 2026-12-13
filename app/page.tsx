@@ -22,11 +22,17 @@ export default function Page() {
         <figure className="board-print"><img src="/case-studies/events-board-desktop.png" width="1440" height="900" alt="" /></figure>
         <figure className="day-print"><img src="/case-studies/events-today-mobile.png" width="390" height="844" alt="" /></figure></div>
 </div></section>
-<section className="wrap section statement" id="about">
-        <div>
-        <p className="mono">All-Purpose Apps · New York City</p>
-        <h2>Your ideas.<br />Made from scratch.</h2></div>
-        <p>Websites, menus, and booking tools for restaurants. Built by Joshua Leduc, a software developer who’s worked restaurant service.</p></section>
+<section className="wrap section studio-signoff" id="about" aria-labelledby="signoff-title">
+  <div className="brand-imprint">
+    <img src="/brand/badge-primary.svg" width="1280" height="984" loading="lazy" alt="All-Purpose Apps. Your ideas. Made from scratch." />
+  </div>
+  <div className="signoff-copy">
+    <p className="mono">An independent New York studio</p>
+    <h2 id="signoff-title">Built for hospitality.</h2>
+    <p>Websites, menus, and booking tools for restaurants. I’m Joshua Leduc, a software developer who’s worked restaurant service.</p>
+    <Link className="pill quiet" href="/about">Meet Joshua</Link>
+  </div>
+</section>
 <div className="cover-index" id="services"><Link href="/services"><span className="mono">For your guests and your team</span>
         <h3>See what I make</h3></Link><Link id="founding-clients" href="/pricing"><span className="mono">Real starting ranges</span>
         <h3>See pricing</h3></Link></div>
