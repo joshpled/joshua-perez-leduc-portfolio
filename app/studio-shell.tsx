@@ -18,7 +18,7 @@ export function StudioShell({ page, children }: { page: "home" | typeof routes[n
         <Link href={href} key={href} aria-current={page === key ? "page" : undefined} className={key === "contact" ? "pill" : undefined}>{label}</Link>
       ))}</nav>
     </div></header>
-    <main id="main">{children}</main>
+    <main id="main" tabIndex={-1}>{children}</main>
     <footer><div className="wrap foot"><p><strong>All-Purpose Apps</strong> · New York City</p>
       <div className="links"><Link href="/work">Work</Link><Link href="/pricing">Pricing</Link><Link href="/about">About</Link><Link href="/contact">Contact</Link></div>
     </div></footer>
