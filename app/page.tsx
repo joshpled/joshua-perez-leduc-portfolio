@@ -11,11 +11,18 @@ export const metadata: Metadata = {
 export default function Page() {
 
   return <StudioShell page="home">
-    <section className="front" id="work">
+    <section className="wrap section statement" aria-labelledby="studio-title">
+      <div>
+        <h1 id="studio-title">All-Purpose Apps</h1>
+        <p className="tagline">Your ideas. Made from scratch.</p>
+      </div>
+      <p>I build websites and custom tools for restaurants and hospitality businesses.</p>
+    </section>
+    <section className="front" id="work" aria-labelledby="featured-project">
         <div className="wrap front-grid">
 <div className="project-copy">
-        <p className="mono">Featured work · F.Y.C. Events Manager</p>
-        <h1><span>Before</span><span>service.</span></h1>
+        <p className="mono" id="featured-project">Featured work · F.Y.C. Events Manager</p>
+        <h2><span>Before</span> <span>service.</span></h2>
         <p className="pitch">An app for the team behind every private dinner.</p><Link className="pill light" href="/work#events-manager">See what we built</Link>
         <p className="meta">Actual app screens shown with sample events.</p></div>
 <div className="poster-stack" aria-hidden="true">
