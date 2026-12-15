@@ -23,6 +23,11 @@ footer{background:var(--ink);color:white}.foot{display:flex;justify-content:spac
 .studio-signoff{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(20px,7vw,100px);align-items:center;border-bottom:2px solid var(--ink)}
 .brand-imprint{background:var(--soft);border:2px solid var(--ink);display:grid;place-items:center;padding:clamp(25px,5vw,64px) clamp(15px,3vw,45px)}
 .brand-imprint img{width:min(100%,305px);height:auto}
+.signoff-copy h2 {
+  font-size: clamp(30px, 4.4vw, 64px);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
 .signoff-copy p:not(.mono){font-size:clamp(17px,1.8vw,23px);max-width:34ch;margin:14px 0 17px}
 .about-title{background:var(--lilac)}
 .about-title-grid,.about-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(17px,5vw,75px)}

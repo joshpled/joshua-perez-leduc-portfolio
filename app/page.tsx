@@ -28,8 +28,9 @@ export default function Page() {
   </div>
   <div className="signoff-copy">
     <p className="mono">An independent New York studio</p>
-    <h2 id="signoff-title">Built for hospitality.</h2>
-    <p>Websites, menus, and booking tools for restaurants. I’m Joshua James, a software developer who’s worked restaurant service.</p>
+    <h2 id="signoff-title">20 years in hospitality.</h2>
+    <p>From back of house to front of house.</p>
+    <p>I’m Joshua James. I build websites, menus, and booking tools for restaurants.</p>
     <Link className="pill quiet" href="/about">Meet Joshua</Link>
   </div>
 </section>

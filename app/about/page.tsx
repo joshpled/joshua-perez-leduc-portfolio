@@ -16,7 +16,8 @@ export default function AboutPage() {
         <div>
           <p className="mono">Founder · All-Purpose Apps</p>
           <h1>I’m Joshua James.</h1>
-          <p className="sub">I’ve worked the restaurant floor and written the software. All-Purpose Apps is where those two jobs meet.</p>
+          <p className="sub">20 years in hospitality. From back of house to front of house.</p>
+          <p className="sub">I build the tools I wish I’d had on shift.</p>
         </div>
         <Image
           className="about-portrait"
