@@ -11,12 +11,19 @@ export const metadata: Metadata = {
 export default function Page() {
 
   return <StudioShell page="home">
-    <section className="wrap section statement" aria-labelledby="studio-title">
+    <section className="wrap section statement" id="about" aria-labelledby="studio-title">
+      <img
+        src="/brand/badge-primary.svg"
+        width="1280"
+        height="984"
+        alt="All-Purpose Apps. Your ideas. Made from scratch."
+      />
       <div>
-        <h1 id="studio-title">All-Purpose Apps</h1>
-        <p className="tagline">Your ideas. Made from scratch.</p>
+        <h1 id="studio-title">20 years in hospitality.</h1>
+        <p className="experience">From back of house to front of house.</p>
+        <p>I’m Joshua James. I build websites and custom tools for restaurants and hospitality businesses.</p>
+        <Link className="pill quiet" href="/about">Meet Joshua</Link>
       </div>
-      <p>I build websites and custom tools for restaurants and hospitality businesses.</p>
     </section>
     <section className="front" id="work" aria-labelledby="featured-project">
         <div className="wrap front-grid">
@@ -29,18 +36,6 @@ export default function Page() {
         <figure className="board-print"><img src="/case-studies/events-board-desktop.png" width="1440" height="900" alt="" /></figure>
         <figure className="day-print"><img src="/case-studies/events-today-mobile.png" width="390" height="844" alt="" /></figure></div>
 </div></section>
-<section className="wrap section studio-signoff" id="about" aria-labelledby="signoff-title">
-  <div className="brand-imprint">
-    <img src="/brand/badge-primary.svg" width="1280" height="984" loading="lazy" alt="All-Purpose Apps. Your ideas. Made from scratch." />
-  </div>
-  <div className="signoff-copy">
-    <p className="mono">An independent New York studio</p>
-    <h2 id="signoff-title">20 years in hospitality.</h2>
-    <p>From back of house to front of house.</p>
-    <p>I’m Joshua James. I build websites, menus, and booking tools for restaurants.</p>
-    <Link className="pill quiet" href="/about">Meet Joshua</Link>
-  </div>
-</section>
 <div className="cover-index" id="services"><Link href="/services"><span className="mono">For your guests and your team</span>
         <h3>See what I make</h3></Link><Link id="founding-clients" href="/pricing"><span className="mono">Real starting ranges</span>
         <h3>See pricing</h3></Link></div>
